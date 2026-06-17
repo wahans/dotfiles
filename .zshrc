@@ -23,19 +23,23 @@ export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 #   1. Refuse to launch from $HOME (home-dir sessions lack project scoping;
 #      historically drove ~1.4B tokens of waste — see
 #      ~/.claude/lessons/token-efficiency.md L8).
-#   2. Ask whether to skip permissions for this session.
+#   2. Launch in auto mode (settings.json defaultMode: auto).
 claude() {
   if [[ "$PWD" == "$HOME" ]]; then
     echo "refusing: cd into a project directory first (e.g. ~/cl, ~/pn, or a project)"
     return 1
   fi
-  echo -n "Skip permissions for this session? (y/N) "
-  read -r answer
-  if [[ "$answer" =~ ^[Yy]$ ]]; then
-    command claude --dangerously-skip-permissions "$@"
-  else
-    command claude "$@"
+  # To bypass permissions for a session: command claude --dangerously-skip-permissions
+  local claude_bin
+  claude_bin="$(whence -p claude 2>/dev/null)"
+  if [[ -z "$claude_bin" && -x "$HOME/.nvm/versions/node/v24.12.0/bin/claude" ]]; then
+    claude_bin="$HOME/.nvm/versions/node/v24.12.0/bin/claude"
   fi
+  if [[ -z "$claude_bin" ]]; then
+    echo "claude not found: nvm may not be loaded; try 'source ~/.zprofile' or reinstall Claude Code"
+    return 127
+  fi
+  "$claude_bin" "$@"
 }
 
 # Git worktree Claude sessions
