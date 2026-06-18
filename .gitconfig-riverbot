@@ -1,0 +1,11 @@
+# Auto-applied by ~/.gitconfig includeIf for any repo with a
+# github.com/river-b0t/* remote. Keeps commits authored as river-b0t
+# (so Vercel's commit-author check passes) and forces git to auth with
+# river-b0t's gh token regardless of which gh account is "active".
+[user]
+	name = river-b0t
+	email = 262400508+river-b0t@users.noreply.github.com
+[credential "https://github.com"]
+	# empty value resets inherited helpers (the global gh active-account one)
+	helper =
+	helper = "!f() { test \"$1\" = get && printf 'username=river-b0t\\npassword=%s\\n' \"$(gh auth token -u river-b0t)\"; }; f"

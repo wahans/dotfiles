@@ -5,5 +5,15 @@
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
+	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
+
+# river-b0t auto-identity: any repo with a github.com/river-b0t/* remote
+# uses river-b0t's identity + token automatically (see ~/.gitconfig-riverbot).
+# Kept at the end so it overrides the global gh helper for matching repos.
+[includeIf "hasconfig:remote.*.url:https://github.com/river-b0t/**"]
+	path = ~/.gitconfig-riverbot
+[includeIf "hasconfig:remote.*.url:git@github.com:river-b0t/**"]
+	path = ~/.gitconfig-riverbot
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/river-b0t/**"]
+	path = ~/.gitconfig-riverbot
