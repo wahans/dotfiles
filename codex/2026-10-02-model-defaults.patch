@@ -7,11 +7,11 @@
 +model = "gpt-6-astra"
 +model_reasoning_effort = "high"
 +plan_mode_reasoning_effort = "high"
-@@ -225,2 +225,2 @@
+@@ -223,4 +222,0 @@
+-
+-[profiles.crosslayer]
 -model = "gpt-5.6-terra"
 -model_reasoning_effort = "medium"
-+model = "gpt-6-astra"
-+model_reasoning_effort = "high"
 --- a/.codex/personal.config.toml
 +++ b/.codex/personal.config.toml
 @@ -1,2 +1,2 @@
