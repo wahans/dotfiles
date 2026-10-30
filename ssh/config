@@ -11,6 +11,12 @@ Host macmini
     User jwh
     IdentityFile ~/.ssh/acfs_ed25519
 
+# CrossLayer EC2 host (i-08f8f7777ae1c9688, us-west-2), tailnet crosslayercap.com
+Host clos-linux-1
+    HostName 100.101.186.15
+    User wally
+    ConnectTimeout 10
+
 # ============================================
 # GitHub: Personal (wahans) -- DEFAULT
 # ============================================
