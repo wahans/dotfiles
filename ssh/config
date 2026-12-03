@@ -1,3 +1,7 @@
+# Prefer post-quantum key exchange. macOS /etc/ssh/crypto.conf puts
+# ecdh-sha2-nistp256 first; this must come before that file is read.
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+
 # ============================================
 # Machine SSH
 # ============================================
