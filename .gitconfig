@@ -5,7 +5,7 @@
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper =
+	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
 
 # river-b0t auto-identity: any repo with a github.com/river-b0t/* remote
