@@ -1,6 +1,8 @@
 # Prefer post-quantum key exchange. macOS /etc/ssh/crypto.conf puts
 # ecdh-sha2-nistp256 first; this must come before that file is read.
-KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+# Only the @openssh.com name is listed: OpenSSH before 9.9 rejects the
+# whole line if it names an algorithm it does not know (mlkem768x25519).
+KexAlgorithms ^sntrup761x25519-sha512@openssh.com
 
 # ============================================
 # Machine SSH
