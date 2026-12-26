@@ -23,15 +23,18 @@ export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 
 # Codex wrappers:
 #   1. Refuse to launch interactive Codex from $HOME.
-#   2. Default to a low-friction session (`--full-auto --search`) for the main `cx` entrypoint.
+#   2. Default to a low-friction session (workspace-write sandbox, on-request approvals, web search).
+#      `--full-auto` was removed from Codex; _CX_AUTO is its explicit equivalent.
 #   3. Provide workspace-root entrypoints for CrossLayer and Personal sessions.
+_CX_AUTO=(--sandbox workspace-write --ask-for-approval on-request)
+
 cx() {
   if [[ "$PWD" == "$HOME" ]]; then
     echo "refusing: cd into a project directory first (e.g. ~/cl, ~/pn, or a project)"
     return 1
   fi
   if [[ $# -eq 0 ]]; then
-    command codex --full-auto --search
+    command codex "${_CX_AUTO[@]}" --search
   else
     command codex "$@"
   fi
@@ -39,12 +42,12 @@ cx() {
 
 cxcl() {
   cd ~/cl || return 1
-  command codex --full-auto --search -p crosslayer
+  command codex "${_CX_AUTO[@]}" --search -p crosslayer
 }
 
 cxpn() {
   cd ~/pn || return 1
-  command codex --full-auto --search -p personal
+  command codex "${_CX_AUTO[@]}" --search -p personal
 }
 
 cxauto() {
@@ -75,7 +78,7 @@ cxclskill() {
     prompt="${prompt}"$'\n\n'"Task: $*"
   fi
 
-  command codex --full-auto --search -p crosslayer "$prompt"
+  command codex "${_CX_AUTO[@]}" --search -p crosslayer "$prompt"
 }
 
 cxcmd() {
@@ -130,9 +133,9 @@ cxcmd() {
   fi
 
   if [[ -n "$profile_args" ]]; then
-    command codex --full-auto --search ${(z)profile_args} "$prompt"
+    command codex "${_CX_AUTO[@]}" --search ${(z)profile_args} "$prompt"
   else
-    command codex --full-auto --search "$prompt"
+    command codex "${_CX_AUTO[@]}" --search "$prompt"
   fi
 }
 
@@ -161,7 +164,7 @@ cxagent() {
     prompt="${prompt}"$'\n\n'"Task: $*"
   fi
 
-  command codex --full-auto --search -p crosslayer "$prompt"
+  command codex "${_CX_AUTO[@]}" --search -p crosslayer "$prompt"
 }
 
 clea() { cxagent clea "$@"; }
@@ -188,7 +191,7 @@ tdd() { cxcmd tdd "$@"; }
 refactor() { cxcmd refactor "$@"; }
 pr() { cxcmd pr "$@"; }
 docs() { cxcmd docs "$@"; }
-security() { cxcmd security "$@"; }
+cxsecurity() { cxcmd security "$@"; }  # not `security`: that name is macOS's Keychain tool
 security-audit() { cxcmd security-audit "$@"; }
 onboard() { cxcmd onboard "$@"; }
 capture-learnings() { cxcmd capture-learnings "$@"; }
