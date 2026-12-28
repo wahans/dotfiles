@@ -18,7 +18,7 @@ alias codex-sync-macmini='sync-codex-setup.sh jwh@macmini'
 
 # Claude Code analytics dashboard
 alias claude-stats='python3 ~/.claude/scripts/generate_dashboard.py -o ~/Desktop/claude-analytics.html && open ~/Desktop/claude-analytics.html'
-# ANTHROPIC_API_KEY loaded from ~/.secrets/shell-exports.env
+# ANTHROPIC_API_KEY intentionally not exported in shells (removed 2026-12-28); supply it per command when needed.
 export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 
 # Codex wrappers:
