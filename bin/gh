@@ -1,0 +1,25 @@
+#!/bin/bash
+# Use the wh-cl GitHub account for CrossLayer work; everything else keeps gh's default (wahans).
+# CrossLayer = an explicit -R/--repo crosslayercap/..., else cwd under ~/cl or an origin remote on crosslayercap.
+REAL_GH=/opt/homebrew/bin/gh
+if [[ -z "${GH_TOKEN:-}" && "${1:-}" != "auth" ]]; then
+  repo=""
+  prev=""
+  for a in "$@"; do
+    case "$a" in --repo=*) repo="${a#--repo=}" ;; esac
+    [[ "$prev" == "-R" || "$prev" == "--repo" ]] && repo="$a"
+    prev="$a"
+  done
+  cl=0
+  if [[ -n "$repo" ]]; then
+    case "$(printf '%s' "$repo" | tr '[:upper:]' '[:lower:]')" in *crosslayercap/*) cl=1 ;; esac
+  else
+    case "$PWD/" in "$HOME/cl/"*) cl=1 ;; esac
+    url=$(git config --get remote.origin.url 2>/dev/null)
+    case "$url" in *crosslayercap/*|*github-crosslayer:*) cl=1 ;; esac
+  fi
+  if [[ $cl == 1 ]] && tok=$("$REAL_GH" auth token --user wh-cl 2>/dev/null) && [[ -n "$tok" ]]; then
+    export GH_TOKEN="$tok"
+  fi
+fi
+exec "$REAL_GH" "$@"
